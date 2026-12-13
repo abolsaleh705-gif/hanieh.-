@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100d18"><title>چند حرف برای هانیه</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+:root{--bg:#100d18;--pink:#efb5cf;--rose:#c77e9f;--gold:#e8d6b7;--muted:#b9adbf;--line:#ffffff20}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:18px;background:radial-gradient(ellipse at 50% 0%,#553044 0,#211725 38%,#0e0c15 85%);color:#fbf2f7;font-family:Vazirmatn,sans-serif;display:flex;align-items:center;justify-content:center}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;background-image:radial-gradient(1px 1px at 15% 20%,white 98%,transparent),radial-gradient(1px 1px at 82% 30%,white 98%,transparent),radial-gradient(1px 1px at 43% 76%,white 98%,transparent),radial-gradient(1px 1px at 90% 88%,white 98%,transparent);background-size:180px 180px}
+.wrap{width:min(100%,560px);position:relative}.top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;margin:0 4px 12px}.pill{border:1px solid var(--line);border-radius:30px;padding:6px 11px}
+.progress{height:3px;background:#ffffff18;border-radius:9px;overflow:hidden;margin-bottom:14px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--rose),var(--gold));transition:width .4s}
+.card{background:linear-gradient(145deg,#251b2bfa,#17131ffa);border:1px solid #ffffff20;border-radius:26px;padding:clamp(22px,6vw,34px);min-height:510px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 25px 80px #0009;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;width:250px;height:250px;border-radius:50%;background:#d780a51c;filter:blur(55px);top:-145px;left:-80px;pointer-events:none}
+.kicker{font-size:12px;color:var(--pink);letter-spacing:1px;margin-bottom:12px}.symbol{font-size:38px;margin-bottom:8px;filter:drop-shadow(0 0 16px #efb5cf66)}h1{font-size:clamp(30px,8vw,42px);line-height:1.5;margin:0 0 12px}h2{font-size:23px;line-height:1.7;margin:0 0 12px}p{font-size:15px;color:#e0d5e1;line-height:2.2;margin:8px 0 16px}.muted{font-size:12px;color:var(--muted)}.choices{display:grid;gap:10px;margin-top:8px}.choice,button{font-family:inherit;font-size:14px;color:#fbf2f7;background:#ffffff09;border:1px solid #ffffff22;border-radius:15px;padding:13px 15px;text-align:right;cursor:pointer;transition:.2s}.choice:hover,button:hover{background:#efb5cf18;border-color:#efb5cf99;transform:translateY(-1px)}.primary{margin-top:15px;background:linear-gradient(110deg,#bd7898,#80546f);border:0;text-align:center;font-weight:700;padding:14px}.primary:hover{background:linear-gradient(110deg,#cf8cab,#94647f)}.note{border-right:2px solid var(--gold);padding:5px 13px;color:#f0dcb8;line-height:2.15;font-size:14px;margin:10px 0}.line{height:1px;background:var(--line);margin:15px 0}.footer{text-align:center;color:#82788a;font-size:11px;margin-top:13px}.fade{animation:fade .4s ease}@keyframes fade{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}.center{text-align:center}.quote{font-size:17px;line-height:2.25;color:#f6dce8}.tiny{font-size:11px;color:#a99cac}
+</style></head>
+<body><main class="wrap">
+<div class="top"><span>چند خط صادقانه برای یک نفر خاص</span><span class="pill" id="step">شروع</span></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<section class="card fade" id="screen" aria-live="polite">
+<div class="kicker">یک مکث کوتاه، برای شنیدن یک حرف</div><div class="symbol">♡</div>
+<h1>هانیه، می‌تونم چند دقیقه ازت وقت بگیرم؟</h1>
+<p>این صفحه قرار نیست چیزی رو توجیه کنه یا ازت بخواد ناراحتی‌ات رو نادیده بگیری. فقط می‌خوام قبل از هر چیز، بدونی که احساساتت برام مهمه.</p>
+<p>چند قدم کوتاه با هم جلو می‌ریم و آخرش حرفی رو می‌خونی که می‌خواستم مستقیم بهت بگم.</p>
+<div class="note">برای خوندنش عجله نکن. هیچ جواب درست یا غلطی هم وجود نداره.</div>
+<button class="primary" onclick="start()">شروع کنیم</button><div class="muted center" style="margin-top:12px">از طرف محمد، برای هانیه ♡</div>
+</section><div class="footer">بعضی عذرخواهی‌ها، قبل از هر چیز به شنیدن نیاز دارند.</div></main>
+<script>
+const screen=document.getElementById('screen'),bar=document.getElementById('bar'),step=document.getElementById('step');
+let index=0,chosen=[];
+const scenes=[
+{tag:'قدم اول · شنیدن',sym:'☾',title:'وقتی کسی از ما دلخور می‌شود…',body:'به نظرت اولین کاری که باید انجام بدهیم چیست؟',opts:['قبل از هر چیز، به حرفش گوش بدهیم.','احساسش را جدی بگیریم، حتی اگر قصد بدی نداشته‌ایم.','به او فرصت بدهیم تا با آرامش حرف بزند.','مسئولیت رفتارمان را قبول کنیم.']},
+{tag:'قدم دوم · توجه',sym:'✧',title:'گاهی یک رفتار، بیشتر از چیزی که فکر می‌کنیم اثر دارد',body:'اگر حرف یا رفتارمان کسی را ناراحت کرده باشد، چه چیزی مهم‌تر است؟',opts:['اینکه اثر رفتارمان را بفهمیم.','اینکه به جای بهانه آوردن، عذرخواهی کنیم.','اینکه برای جبران، در رفتارمان تغییر ایجاد کنیم.','همه‌ی این‌ها در کنار هم.']},
+{tag:'قدم سوم · حرف‌های ناگفته',sym:'♡',title:'همه‌ی دلخوری‌ها با یک جمله حل نمی‌شوند',body:'به نظرت بعد از یک عذرخواهی صادقانه، چه چیزی لازم است؟',opts:['زمان دادن و عجله نکردن.','شنیدن حرف‌های طرف مقابل بدون بحث کردن.','ثابت کردن تغییر با رفتار، نه فقط حرف.','احترام گذاشتن به احساسی که دارد.']},
+{tag:'قدم چهارم · مسئولیت',sym:'❀',title:'قصد ما مهم است، اما اثر رفتارمان هم مهم است',body:'اگر نیت بدی نداشته باشیم اما کسی ناراحت شود، بهتر است چه کنیم؟',opts:['بپذیریم که ناراحت شده و احساسش واقعی است.','توضیح بدهیم، اما نه برای توجیه کردن.','بپرسیم چطور می‌توانیم جبران کنیم.','اول خوب گوش بدهیم و بعد حرف بزنیم.']},
+{tag:'قدم پنجم · جبران',sym:'⋆',title:'اعتماد با رفتار ساخته می‌شود',body:'کدام کار را نشانه‌ی یک عذرخواهی واقعی می‌دانی؟',opts:['تکرار نکردن چیزی که باعث ناراحتی شده.','توجه بیشتر به احساسات طرف مقابل.','پذیرفتن اشتباه حتی وقتی سخت است.','صبوری و تلاش برای بهتر شدن.']},
+{tag:'قدم ششم · بدون فشار',sym:'☁',title:'هر کسی حق دارد برای آرام شدن زمان بخواهد',body:'اگر هنوز دلخوری باقی مانده باشد، چه برخوردی درست‌تر است؟',opts:['به او زمان بدهیم و اصرار نکنیم.','اجازه بدهیم هر وقت آماده بود حرف بزند.','ناراحتی‌اش را کوچک نشماریم.','انتظار نداشته باشیم همه‌چیز فوری درست شود.']}
+];
+function draw(){
+ const s=scenes[index];screen.classList.remove('fade');void screen.offsetWidth;screen.classList.add('fade');
+ screen.innerHTML=`<div class="kicker">${s.tag}</div><div class="symbol">${s.sym}</div><h2>${s.title}</h2><p>${s.body}</p><div class="choices">${s.opts.map((v,i)=>`<button class="choice" onclick="choose(${i})">${v}</button>`).join('')}</div>`;
+ bar.style.width=((index+1)/scenes.length*100)+'%';step.textContent=`${index+1} از ${scenes.length}`;
+}
+function start(){index=0;chosen=[];draw()}
+function choose(i){chosen.push(scenes[index].opts[i]);index++;if(index<scenes.length)draw();else ending()}
+function ending(){
+ step.textContent='حرف آخر';bar.style.width='100%';screen.classList.remove('fade');void screen.offsetWidth;screen.classList.add('fade');
+ screen.innerHTML=`<div class="kicker">نامه‌ای از ته دل</div><div class="symbol">♡</div><h2>هانیه، می‌خوام ازت عذرخواهی کنم.</h2>
+ <p>می‌دونم ممکنه حرف یا رفتارم باعث دلخوری و ناراحتی‌ات شده باشه. بابت سهمی که در این ناراحتی داشتم، واقعاً متأسفم.</p>
+ <p class="quote">«نمی‌خوام با بهانه آوردن از اشتباهم بگذرم؛ می‌خوام بفهمم چه چیزی ناراحتت کرده و برای جبرانش تلاش کنم.»</p>
+ <div class="line"></div>
+ <p>شاید نتونم با چند خط همه‌چیز رو درست کنم، اما می‌خوام بدونی که ناراحتی‌ات برام بی‌اهمیت نیست. اگر دوست داشتی، حاضرم با آرامش به حرف‌هات گوش بدم؛ بدون بحث، بدون توجیه و بدون اینکه ازت انتظار داشته باشم زود ببخشی.</p>
+ <div class="note">لازم نیست همین الان جواب بدی. به زمان و احساست احترام می‌ذارم.</div>
+ <p style="margin-top:13px;color:#f4c8dc"><strong>از طرف محمد، برای هانیه. ♡</strong></p>
+ <p class="tiny">امیدوارم بتونم با رفتارم، صادق بودن این عذرخواهی رو نشون بدم.</p>
+ <button class="primary" onclick="start()">مرور دوباره</button>
+ <button onclick="share()">اشتراک‌گذاری صفحه</button>`;
+}
+function share(){const t='چند حرف صادقانه از طرف محمد، برای هانیه ♡';if(navigator.share){navigator.share({title:'چند حرف برای هانیه',text:t}).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(t).then(()=>alert('متن کپی شد.'))}else alert(t)}
+</script></body></html>
